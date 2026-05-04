@@ -1,0 +1,20 @@
+---
+description: RMS/domain work must be grounded in kb/reference/full_guide.md (TOC + section reads), not only in RAG or memory.
+globs:
+  - src/rms/**/*.ts
+  - src/domain/**/*.ts
+  - src/components/ControlPanel.tsx
+  - src/components/CopilotPanel.tsx
+  - src/app/api/chat/route.ts
+---
+
+# Definitive Random Map Scripting Guide workflow
+
+When changing **RMS output**, **MapSpec / Zod**, **parsers**, or **UI controls that map to RMS**:
+
+1. **Start from the table of contents** in [`kb/reference/full_guide.md`](kb/reference/full_guide.md) (lines ~8–47): use it to pick the correct section (e.g. `Syntax Skeleton`, `<LAND_GENERATION>`, `<TERRAIN_GENERATION>`, `Constant Reference`).
+2. **Read only the relevant slice** of that file (by line range or heading search). Do not invent directive names, attribute order, or valid constants — pull them from the guide for the DE-era semantics you are implementing.
+3. **Encode truth in static TypeScript**: constants, Zod, builders in `src/rms/` and `src/domain/`. RAG/copilot text is explanatory; it does **not** override validated code.
+4. If unsure of line ranges, run **`pnpm kb:toc`** in this repo for a heading outline with line numbers, then open the reported ranges.
+
+Golden rule: **guide → code**, scoped by section; no need for the user to repeat “read the TOC” each session if this rule applies.
